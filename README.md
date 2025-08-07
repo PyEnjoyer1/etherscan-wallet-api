@@ -6,7 +6,7 @@ An async API for checking Ethereum wallet balances and token holdings. I built t
 
 Give it an Ethereum address and it returns:
 - ETH balance 
-- Transactions list (both normal and internal)
+- Transactions lists (both normal and internal)
 - Token holdings (calculated from transaction history)
 - Properly formatted JSON response
 
@@ -44,6 +44,26 @@ curl "http://localhost:8000/wallet/0x742d35Cc6634C0532925a3b8D7389C0A4B5c8827"
   "data": {
     "address": "0x742d35Cc6634C0532925a3b8D7389C0A4B5c8827",
     "eth_balance": "1.234",
+    "transactions": {
+      "normal": [
+        {
+          "hash": "0x123...",
+          "from": "0xabc...",
+          "to": "0xdef...",
+          "value": "0.5",
+          "timestamp": "2025-08-07T12:34:56"
+        }
+      ],
+      "internal": [
+        {
+          "hash": "0x456...",
+          "from": "0xaaa...",
+          "to": "0xbbb...",
+          "value": "0.05",
+          "timestamp": "2025-08-07T12:34:59"
+        }
+      ]
+    },
     "token_holdings": {
       "0xA0b86a33E6441f0C9C58E449D87b6d000000": {
         "balance": 1000000,
@@ -54,6 +74,7 @@ curl "http://localhost:8000/wallet/0x742d35Cc6634C0532925a3b8D7389C0A4B5c8827"
     }
   }
 }
+
 ```
 
 ## Quick Start
